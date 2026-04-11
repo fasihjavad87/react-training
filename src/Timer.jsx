@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
+import { TestContext } from "./testContext";
 
 const Timer = () => {
+    const { timeArr, setTimeArr } = useContext(TestContext);
     const [hour, setHour] = useState(0);
     const [minute, setMinute] = useState(0);
     const [second, setSecond] = useState(0);
@@ -47,6 +49,13 @@ const Timer = () => {
         setSecond(0);
     }
 
+    const handleSaveTime = () => {
+        let newTime = `${formatTime(hour)} : ${formatTime(minute)} : ${formatTime(second)}`;
+        // console.log(newTime);
+        setTimeArr([...timeArr, newTime])
+
+    }
+
     // پاک کردن interval هنگام unmount
     useEffect(() => {
         return () => {
@@ -61,14 +70,23 @@ const Timer = () => {
     };
     return (
         <>
-            <h2 className="timer">
+            <h2 className="timer" onClick={handleSaveTime}>
                 {`${formatTime(hour)} : ${formatTime(minute)} : ${formatTime(second)}`}
             </h2>
-            <div className="flex gap-x-2.5">
-                <span className="buttom-timer text-white bg-indigo-600" onClick={startInterval}>start</span>
-                <span className="buttom-timer text-white bg-indigo-600" onClick={stopInterval}>stop</span>
-                <span className="buttom-timer text-white bg-indigo-600" onClick={resetInterval}>reset</span>
+            <div className="timer-buttons">
+                <span className="button-timer button-start" onClick={startInterval}>
+                    Start
+                </span>
+
+                <span className="button-timer button-stop" onClick={stopInterval}>
+                    Stop
+                </span>
+
+                <span className="button-timer button-reset" onClick={resetInterval}>
+                    Reset
+                </span>
             </div>
+
         </>
     );
 }

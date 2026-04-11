@@ -1,38 +1,158 @@
 @import "tailwindcss";
 
+/* پس‌زمینه گرادیانت با سایه‌های indigo و رنگ‌های مکمل */
 body {
-  @apply m-0 p-0;
+  @apply m-0 p-0 bg-gradient-to-br 
+  from-indigo-50 via-slate-50 to-violet-100
+  min-h-screen;
 }
 
+/* کانتینر اصلی بدون کارت باکس */
 .main {
-  @apply w-full h-screen flex justify-center items-center flex-col bg-black text-orange-400 gap-y-2.5;
+  @apply w-full min-h-screen flex items-center flex-col gap-8;
+  /* @apply w-full min-h-screen flex justify-center items-center flex-col gap-8 p-6; */
 }
 
+/* عنوان اصلی با سلسله مراتب رنگی */
+.title {
+  @apply font-bold bg-gradient-to-r 
+  from-indigo-600 to-violet-700 bg-clip-text text-transparent
+  mb-2 tracking-tight;
+  font-size: 30px;
+}
+
+.subtitle {
+  @apply text-slate-600 text-lg font-medium mb-8;
+}
+
+/* طراحی تایمر دایره‌ای بهبود یافته */
 .timer {
-  @apply w-[200px] h-[200px] rounded-full flex items-center justify-center text-2xl bg-black text-orange-400 border-2 border-indigo-600;
+  @apply w-[280px] h-[280px] rounded-full flex items-center justify-center 
+  bg-gradient-to-br from-white to-indigo-50
+  shadow-2xl border-8
+  border-double border-indigo-100
+  relative tracking-tighter;
+  font-size: 38px;
+  font-weight: 500;
+
+  /* افکت نور داخلی */
+  box-shadow:
+    inset 0 0 20px rgba(99, 102, 241, 0.1),
+    0 10px 30px rgba(99, 102, 241, 0.2);
 }
 
-/* .buttom-timer{
-  @apply p-2.5 rounded-full  ;
-} */
-
-.buttom-timer {
-  @apply block w-[50px] h-[50px] rounded-full flex justify-center items-center mx-[3px] transition cursor-pointer;
-  /* display: block;
-    width: 65px;
-    height: 65px;
-    border-radius: 50%;
-    background: blanchedalmond;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 0 3px;
-    color: #ffffff;
-    background-color: green;
-    cursor: pointer;
-    transition: all 200ms ease; */
+/* افکت دایره‌ای داخلی برای عمق بیشتر */
+.timer::before {
+  content: "";
+  @apply absolute w-[90%] h-[90%] rounded-full 
+  border-4 border-indigo-200/50;
 }
 
-.buttom-timer:hover {
-  @apply scale-75;
+/* رنگ متن تایمر با گرادیانت */
+.timer span {
+  @apply bg-gradient-to-r from-indigo-700 to-violet-800 
+  bg-clip-text text-transparent;
+}
+
+/* کانتینر دکمه‌ها */
+.timer-buttons {
+  @apply flex gap-6 mt-4;
+}
+
+/* استایل پایه دکمه‌ها */
+.button-timer {
+  @apply w-[70px] h-[70px] rounded-full flex justify-center items-center 
+  text-white font-semibold cursor-pointer 
+  transition-all duration-300 shadow-lg
+  relative overflow-hidden;
+}
+
+/* افکت hover با انیمیشن */
+.button-timer::before {
+  content: "";
+  @apply absolute inset-0 bg-white opacity-0 
+  transition-opacity duration-300;
+}
+
+.button-timer:hover::before {
+  @apply opacity-20;
+}
+
+/* دکمه شروع با طیف indigo */
+.button-start {
+  @apply bg-gradient-to-br from-emerald-500 to-emerald-600 
+  hover:from-emerald-600 hover:to-emerald-700 
+  hover:scale-110 hover:shadow-xl
+  border-2 border-emerald-400;
+}
+
+/* دکمه توقف با طیف قرمز-صورتی */
+.button-stop {
+  @apply bg-gradient-to-br from-rose-500 to-pink-600 
+  hover:from-rose-600 hover:to-pink-700 
+  hover:scale-110 hover:shadow-xl
+  border-2 border-rose-400;
+}
+
+/* دکمه ریست با طیف indigo تیره */
+.button-reset {
+  @apply bg-gradient-to-br from-indigo-700 to-violet-800 
+  hover:from-indigo-800 hover:to-violet-900 
+  hover:scale-110 hover:shadow-xl
+  border-2 border-indigo-600;
+}
+
+/* بخش اطلاعات اضافی */
+.stats {
+  @apply mt-12 flex gap-10 text-center;
+}
+
+.stat-item {
+  @apply flex flex-col items-center;
+}
+
+.stat-value {
+  @apply text-2xl font-bold text-indigo-700;
+}
+
+.stat-label {
+  @apply text-slate-600 text-sm mt-1;
+}
+
+/* دکمه‌های حالت */
+.mode-buttons {
+  @apply flex gap-4 mt-6;
+}
+
+.mode-button {
+  @apply px-6 py-3 rounded-xl font-medium 
+  transition-all duration-300 border 
+  bg-white/80 backdrop-blur-sm;
+}
+
+.mode-button.active {
+  @apply bg-indigo-100 text-indigo-700 
+  border-indigo-300 shadow-inner;
+}
+
+.mode-button:not(.active) {
+  @apply text-slate-600 border-slate-200 
+  hover:bg-slate-50;
+}
+
+.time-list-container {
+  @apply mt-8 w-full max-w-md;
+}
+
+.time-list-title {
+  @apply text-xl font-bold text-indigo-700 mb-4 text-center;
+}
+
+/* استایل برای Item */
+.time-item {
+  @apply p-4 mb-3 rounded-xl 
+  bg-gradient-to-r from-indigo-50 to-violet-50 
+  border border-indigo-200 
+  text-center text-lg font-semibold 
+  text-indigo-800 shadow-sm;
 }
