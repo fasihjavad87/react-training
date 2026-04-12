@@ -1,36 +1,39 @@
-// function App() {
-//   return (
-//     <>
-//       <h2>Hello World</h2>
-//     </>
-//   )
-// }
-
-// export default App
-
 import React, { useState } from 'react';
-import Hello from './Hello';
-import Timer from './Timer';
-import { TestContext } from './testContext';
-import TimeList from './timeList';
+import { taskContext } from './testContext';
+import TopForm from './TopForm';
+import TaskItem from './TaskItem';
 
 const App = () => {
-  const [title, setTitle] = useState('سلام دوستان عزیزم');
-  const [timeArr, setTimeArr] = useState([])
 
+  const [taskItems, setTaskItems] = useState([
+    {
+      id: 1,
+      title: 'کار شماره 1',
+      done: false
+    },
+    {
+      id: 2,
+      title: 'کار شماره 2',
+      done: true
+    },
+    {
+      id: 3,
+      title: 'کار شماره 3',
+      done: false
+    },
+  ])
   return (
-    <TestContext.Provider value={{
-      timeArr,
-      setTimeArr
-    }} >
-      <div className='main'>
-        <div className="app-card">
-          <Hello title={title} />
-          <Timer />
-          <TimeList />
-        </div>
+    <div dir='rtl' className='bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen p-4 md:p-8'>
+      <div className="max-w-4xl mx-auto">
+        <taskContext.Provider value={{
+          taskItems,
+          setTaskItems
+        }}>
+          <TopForm />
+          <TaskItem />
+        </taskContext.Provider>
       </div>
-    </TestContext.Provider>
+    </div>
   );
 }
 
