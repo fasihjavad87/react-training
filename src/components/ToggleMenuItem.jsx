@@ -16,6 +16,7 @@ const ToggleMenuItem = ({
         <div className={`flex flex-col ${isOpen ? 'gap-1.5' : 'gap-0'} `}>
             {/* پدر منو */}
             <div
+                title={label}
                 onClick={() => onToggle(id)}
                 className={`flex gap-1.5 items-center text-custom-blue border-[1.4px] border-custom-blue p-2 rounded-md cursor-pointer select-none 
                     ${isOpen ? 'bg-blue-100 hover:bg-blue-200' : 'bg-blue-50 hover:bg-blue-100'} 

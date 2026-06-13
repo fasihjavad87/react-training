@@ -14,6 +14,20 @@ import Switch from './components/Form/switch';
 import Checkbox from './components/Form/Checkbox';
 import Radio from './components/Form/Radio';
 import Input2 from './components/Form/Input2';
+import { Form, Formik } from 'formik';
+import * as Yup from 'yup';
+import UnifiedSearchableSelect from './components/Form/UnifiedSearchableSelect';
+import DatePicker from './components/Form/DatePicker';
+import jMoment from 'moment-jalaali';
+import DatePicker2 from './components/Form/DatePicker2';
+import AdvancedDatePicker from './components/Form/DatePicker3';
+import FileUploader from './components/Form/FileUploader';
+import FileUploaderSimple from './components/Form/FileUploaderSimple';
+import Textarea from './components/Form/Textarea';
+import Input3 from './components/Form/Input3';
+import { openAlertModal } from './components/Modal/modal';
+import FileUploaderSimple2 from './components/Form/FileUploaderSimple2';
+import AdvancedDatePicker2 from './components/Form/AdvancedDatePicker2';
 
 const Content = () => {
     const { sidebarOpen, setSidebarOpen } = useContext(sidebarContext);
@@ -35,6 +49,61 @@ const Content = () => {
         { id: 6, title: 'علی حسینی', e_name: 'Ali Hosini', role: 'پژوهش' },
         { id: 7, title: 'mohammad javad fasih', e_name: 'Mohammad Javad Fasih', role: 'طراح اصلی' },
     ];
+
+
+    const categories = [
+        {
+            id: 1,
+            title: 'فیلم',
+            description: 'دسته فیلم‌ها',
+        },
+        {
+            id: 2,
+            title: 'سریال',
+            description: 'دسته سریال‌ها',
+        },
+        {
+            id: 3,
+            title: 'انیمیشن',
+            description: 'دسته انیمیشن‌ها',
+        },
+        {
+            id: 4,
+            title: 'کمدی',
+            description: 'دسته کمدی ها',
+        },
+        {
+            id: 5,
+            title: 'ترسناک',
+            description: 'دسته ترسناک',
+        },
+        {
+            id: 6,
+            title: 'درام',
+            description: 'دسته درام ها',
+        },
+        {
+            id: 7,
+            title: 'جنایی',
+            description: 'دسته جنایی ها',
+        },
+    ];
+
+    const validationSchema = Yup.object({
+        // category_id: Yup.string().required(
+        //     'لطفا دسته بندی را انتخاب کنید'
+        // ),
+        // categories: Yup.array()
+        //     .min(1, 'حداقل یک دسته بندی انتخاب کنید')
+        //     .required('دسته بندی الزامی است'),
+        // permissions: Yup.array()
+        //     .min(1, 'حداقل یک دسترسی انتخاب کنید')
+        //     .required('دسترسی  الزامی است'),
+        // birthDate: Yup.string().required('تاریخ تولد الزامی است'),
+        // startDate: Yup.string().required('تاریخ شروع الزامی است'),
+        // gallery: Yup.mixed().required('A file is required')
+    });
+
 
     const [formData, setFormData] = useState({
         email: '',
@@ -99,7 +168,8 @@ const Content = () => {
     }
 
     return (
-        <section className={`fixed p-1.5 h-screen custom-scrollbar left-0 overflow-auto transition-[right]  pb-[calc(var(--spacing-app-header-h)+10px)]  top-[calc(var(--spacing-app-header-h)+6px)] right-0 md:right-[calc(var(--spacing-app-sidebar-w)+6px)] ${sidebarOpen ? 'md:right-[calc(var(--spacing-app-sidebar-w)+6px)]' : 'md:right-[calc(var(--spacing-app-sidebar-w-mobile)+6px)]'} `}>
+        <section
+            className={`fixed p-1.5 h-screen custom-scrollbar left-0 overflow-auto transition-[right]  pb-[calc(var(--spacing-app-header-h)+10px)]  top-[calc(var(--spacing-app-header-h)+6px)] right-0 md:right-[calc(var(--spacing-app-sidebar-w)+6px)] ${sidebarOpen ? 'md:right-[calc(var(--spacing-app-sidebar-w)+6px)]' : 'md:right-[calc(var(--spacing-app-sidebar-w-mobile)+6px)]'} `}>
             {/* <div className='p-3'>
                 Content
                 <button className='py-2 px-5 bg-custom-blue hover:bg-custom-blue-hover transition cursor-pointer rounded-md text-white'>hello</button>
@@ -109,25 +179,25 @@ const Content = () => {
             <div className='block bg-custom-blue p-2 rounded-sm text-white'>hello</div> */}
             <div className='block'>
                 {/* <MyComponent/> */}
-                <DemoComponent />
-                <button
+                {/* <DemoComponent /> */}
+                {/* <button
                     onClick={() => setIsModalOpen(true)}
                     className="mb-4 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors shadow-md"
                 >
                     افزودن سفارش جدید
-                </button>
-                <button
+                </button> */}
+                {/* <button
                     onClick={() => modalRef2.current?.open()}
                     className="mb-4 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors shadow-md"
                 >
                     2 افزودن سفارش جدید
-                </button>
-                <button
+                </button> */}
+                {/* <button
                     onClick={() => testToast()}
                     className="mb-4 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors shadow-md"
                 >
                     نمایش دیالوگ
-                </button>
+                </button> */}
 
                 <div className="max-w-md mx-auto space-y-6">
                     {/* <SearchableSelect
@@ -200,7 +270,8 @@ const Content = () => {
                         fullScreen={false}  // false for normal mode, true for fullscreen
                         closeFunction={() => setIsModalOpen(false)}
                     >
-                        <button onClick={testCloseModal} className='px-4 py-2 bg-custom-blue text-white rounded-md hover:bg-blue-700 transition'>
+                        <button onClick={testCloseModal}
+                            className='px-4 py-2 bg-custom-blue text-white rounded-md hover:bg-blue-700 transition'>
                             بستن مودال
                         </button>
                         {/* <UserTable /> */}
@@ -235,15 +306,18 @@ const Content = () => {
                     // className="show"
                     id="add_order_modal"
                     title="جزئیات سفارش"
-                    fullScreen={false}  // false for normal mode, true for fullscreen
+                    // fullScreen={true}  // false for normal mode, true for fullscreen
+                    // closeOnOutsideClick = {false}
                     // isFooter={false}
-                    closeFunction={() => setIsModalOpen(false)}
+                    // width='max-w-xl'
+                // closeFunction={() => setIsModalOpen(false)}
+                // navigateTo={-1}
                 >
                     {/* <UserTable2 onAddUser={() => setIsModalOpen(true)} dynamic={false} /> */}
                     {/* <button onClick={()=> modalRef2.current?.close()} className='px-4 py-2 bg-red-500 text-white rounded-md hover:bg-blue-700 transition'>
                             بستن مودال
                         </button> */}
-                    <div className="max-w-md mx-auto space-y-6">
+                    <div className=" mx-auto space-y-6">
                         {/* Normal Input with Icon */}
                         {/* <Input
                             label="نام و نام خانوادگی"
@@ -284,7 +358,7 @@ const Content = () => {
                             addonPosition="left"
                             mask="phone"
                             maxLength={10}
-                            readOnly
+                        // readOnly
                         />
                         <Input2
                             name="card"
@@ -295,7 +369,9 @@ const Content = () => {
                             iconFocusColor='!text-red-500'
                             mask="card_number"
                             maxLength={16}  // حالا فقط 16 رقم رو محدود می‌کنه
-                            onChange={(value, name) => { value }}
+                            onChange={(value, name) => {
+                                value
+                            }}
                         />
                         <Input2
                             name="nationalCode"
@@ -332,6 +408,384 @@ const Content = () => {
                             inputClass="!border-violet-500 focus:!ring-violet-500"
                             labelColor="!text-violet-700"
                         />
+
+
+                        <Formik
+                            initialValues={{
+                                permissions: [],
+                                gender: '1',
+                                category_id: '',
+                                categories: [],
+                                testDate: '',      
+                                birthDate: '',      // تاریخ تولد
+                                startDate: '1400/6/15',  // تاریخ شروع با مقدار پیش‌فرض
+                                title: '',
+                                avatar: null,
+                                gallery: [],
+                                galleryVideo: [],
+                                gallery2: [],
+                                gallery3: [],
+                            }}
+                            validationSchema={validationSchema}
+                            onSubmit={(values) => {
+                                // const birthDateMiladi = jMoment(values.birthDate, 'jYYYY/jM/jD').format('YYYY/MM/DD');
+                                // const startDateMiladi = jMoment(values.startDate, 'jYYYY/jM/jD').format('YYYY/MM/DD');
+                                // console.log('تاریخ میلادی:', birthDateMiladi);
+                                // console.log('تاریخ تولد میلادی:', startDateMiladi);
+                                // console.log(values.birthDate);
+                                console.log(values);
+                                // modalRef2.current?.close();
+                            }}
+                        >
+                            {(formik) => (
+                                <Form>
+                                    <Checkbox
+                                        name="permissions"
+                                        label="دسترسی‌ها"
+                                        // required
+                                        options={[
+                                            { id: 1, title: "افزودن" },
+                                            { id: 2, title: "ویرایش" },
+                                            { id: 3, title: "حذف" },
+                                            { id: 4, title: "کاربر ادمین اصلی" },
+                                            { id: 5, title: "ادمین" },
+                                            { id: 6, title: "نویسنده" },
+                                        ]}
+                                        colorcheckitem="!border-[1.4px] !border-blue-500 checked:!bg-blue-500 checked:!border-blue-500"
+                                    />
+
+                                    <Radio
+                                        name="gender"
+                                        label="جنسیت"
+                                        options={[
+                                            { id: 1, title: 'مرد' },
+                                            { id: 2, title: 'زن' },
+                                        ]}
+                                        colorradioitem="!border-[1.4px] !border-blue-500 checked:!bg-blue-500 checked:!border-blue-600"
+                                        colorradioitemicon="!text-white"
+                                        colorlableitem="!text-black"
+                                    />
+
+                                    {/* <SearchableSelect
+                                    name="category_id"
+                                    label="دسته بندی"
+                                    model={categories}
+                                    required
+                                    searchable={false}
+                                    iconItems
+                                    icon='icon-user'
+                                    iconToField
+                                    iconHeader
+                                    subField="description"
+                                    // subToField
+                                    placeholder="انتخاب دسته بندی"
+                                    searchPlaceholder="جستجو دسته بندی..."
+                                /> */}
+
+                                    {/* <SearchableSelctMulti
+                                    name="categories"
+                                    label="دسته بندی ها"
+                                    model={categories}
+                                    searchable={true}
+                                    searchFields={[
+                                        'title',
+                                        'e_name'
+                                    ]}
+                                    displayField="title"
+                                    subField="description"
+                                    placeholder="انتخاب دسته بندی"
+                                    searchPlaceholder="جستجو..."
+                                    required={true}
+                                    icon="icon-dashboard"
+                                    iconHeader
+                                    iconItems={true}
+                                    iconToField={true}
+                                    countTop={true}
+                                    countBottom={true}
+                                    countToField={true}
+                                    clearTop={true}
+                                    maxSelections={2}
+                                /> */}
+
+                                    <div className='flex flex-col gap-3.5 max-w-md pb-4'>
+                                        <UnifiedSearchableSelect
+                                            name="category_id"
+                                            mode="single"
+                                            label="دسته بندی"
+                                            model={categories}
+                                            // required
+                                            displayField="title"
+                                            subField="description"
+                                            icon="icon-user"
+                                            iconHeader
+                                            iconItems
+                                            iconToField
+                                        />
+
+                                        <UnifiedSearchableSelect
+                                            name="categories"
+                                            mode="multi"
+                                            label="دسته بندی ها"
+                                            model={categories}
+                                            searchable
+                                            // required
+                                            maxSelections={5}
+                                            countTop
+                                            countBottom
+                                            countToField
+                                            clearTop
+                                            icon="icon-dashboard"
+                                            iconHeader
+                                            iconItems={true}
+                                            iconToField={true}
+                                        />
+
+
+                                        {/* <DatePicker
+                                            formik={formik}
+                                            name="birthDate"
+                                            label="تاریخ تولد"
+                                            placeholder="تاریخ تولد خود را انتخاب کنید"
+                                            yearsLimit={{ from: 80, to: 0 }}  // 80 سال قبل، 5 سال بعد
+                                            required={true}
+                                        />
+
+                                        <DatePicker
+                                            formik={formik}
+                                            name="startDate"
+                                            label="تاریخ شروع"
+                                            // initialDate="1403/10/20"  // مقدار پیش‌فرض
+                                            yearsLimit={{ from: 10, to: 10 }}  // 10 سال قبل، 50 سال بعد
+                                        /> */}
+                                        <DatePicker2
+                                            formik={formik}
+                                            name="birthDate"
+                                            label="تاریخ تولد"
+                                            placeholder="تاریخ تولد خود را انتخاب کنید"
+                                            yearsLimit={{ from: 80, to: 0 }}
+                                        // required={true}
+                                        // toDay={true}
+                                        />
+
+                                        <DatePicker2
+                                            formik={formik}
+                                            name="startDate"
+                                            label="تاریخ شروع"
+                                            // initialDate="1403/10/20"
+                                            yearsLimit={{ from: 10, to: 10 }}
+                                        />
+
+                                        <AdvancedDatePicker
+                                            formik={formik}
+                                            name="birthDate"
+                                            label="تاریخ تولد"
+                                            // required={true}
+                                            yearsLimit={{ from: 80, to: 0 }}
+                                            clearable={true}
+                                            closeOnSelect={false}
+                                            showTodayButton={true}
+                                        // toDay={true}
+                                        />
+
+                                        <AdvancedDatePicker
+
+                                            formik={formik}
+                                            name="startDate"
+                                            label="تاریخ شروع"
+                                            disabled={false}
+                                            showYearMonthSelector={true}
+                                        />
+                                        <AdvancedDatePicker2
+
+                                            formik={formik}
+                                            name="testDate"
+                                            label="تاریخ تست"
+
+                                            yearsLimit={{ from: 80, to: 0 }}
+                                            // disabled={false}
+                                            // showYearMonthSelector={true}
+                                        />
+
+                                        <FileUploader
+                                            formik={formik}
+                                            name="avatar"
+                                            label="آواتار"
+                                            multiple={false}
+                                            accept="image/jpeg,image/png,image/gif"
+                                            maxSize={2 * 1024 * 1024} // 2MB
+                                        // required={true}
+                                        // onUploadSuccess={(file) => console.log('آپلود شد:', file.name)}
+                                        // onUploadError={(error) => console.error('خطا:', error)}
+                                        />
+
+                                        <FileUploader
+                                            formik={formik}
+                                            name="gallery"
+                                            label="گالری تصاویر"
+                                            multiple={true}
+                                            maxFiles={10}
+                                            accept="image/*"
+                                            maxSize={5 * 1024 * 1024} // 5MB
+                                            previewSize="w-32 h-32"
+                                            // placeholder="تصاویر خود را اینجا بکشید یا کلیک کنید"
+                                            // onUploadSuccess={(file) => console.log('آپلود شد:', file.name)}
+                                            aggregateSuccessAlerts={true}
+                                            onUploadSuccess={(filesArray) => {
+                                                // اینجا filesArray یک آرایه از فایل‌های جدید است
+                                                openAlertModal({
+                                                    title: 'فایل‌ها آپلود شدند',
+                                                    message: `${filesArray.length} فایل با موفقیت آپلود شد`,
+                                                    // message: `فایل ${filesArray.lenght} با موفقیت آپلود شد`,
+                                                    confirmText: 'باشه',
+                                                    variant: 'success'
+                                                });
+                                            }}
+                                        />
+                                        <FileUploader
+                                            formik={formik}
+                                            name="galleryVideo"
+                                            label="گالری تصاویر"
+                                            multiple={true}
+                                            maxFiles={10}
+                                            accept="video/*"
+                                            maxSize={100 * 1024 * 1024} // 5MB
+                                            previewSize="w-32 h-32"
+                                            placeholder="تصاویر خود را اینجا بکشید یا کلیک کنید"
+                                        // onUploadSuccess={(file) => console.log('آپلود شد:', file.name)}
+                                        />
+
+                                        <FileUploaderSimple
+                                            formik={formik}
+                                            name="gallery2"
+                                            label="گالری تصاویر"
+                                            multiple={true}
+                                            maxFiles={10}
+                                            accept="image/*,video/mp4"
+                                            maxSize={5 * 1024 * 1024}
+                                            placeholder="تصاویر یا ویدیوهای خود را انتخاب کنید"
+                                            // onUploadSuccess={(file) => console.log('آپلود شد:', file.name)}
+                                            // onUploadSuccess={(file) => openAlertModal({
+                                            //     title: 'فایل آپلود شد',
+                                            //     message: `فایل ${file.name} با موفقیت آپلود شد`,
+                                            //     confirmText: 'باشه',
+                                            //     variant: 'warning'
+                                            // })}
+                                            aggregateSuccessAlerts={true}
+                                            onUploadSuccess={(filesArray) => {
+                                                // اینجا filesArray یک آرایه از فایل‌های جدید است
+                                                openAlertModal({
+                                                    title: 'فایل‌ها آپلود شدند',
+                                                    message: `${filesArray.length} فایل با موفقیت آپلود شد`,
+                                                    // message: `فایل ${filesArray.name} با موفقیت آپلود شد`,
+                                                    confirmText: 'باشه',
+                                                    variant: 'success'
+                                                });
+                                            }}
+                                        />
+                                        <FileUploaderSimple2
+                                            formik={formik}
+                                            name="gallery3"
+                                            label="گالری تصاویر"
+                                            multiple={true}
+                                            maxFiles={10}
+                                            accept="image/*,video/mp4"
+                                            maxSize={5 * 1024 * 1024}
+                                            placeholder="تصاویر یا ویدیوهای خود را انتخاب کنید"
+                                            // onUploadSuccess={(file) => console.log('آپلود شد:', file.name)}
+                                            // onUploadSuccess={(file) => openAlertModal({
+                                            //     title: 'فایل آپلود شد',
+                                            //     message: `فایل ${file.name} با موفقیت آپلود شد`,
+                                            //     confirmText: 'باشه',
+                                            //     variant: 'warning'
+                                            // })}
+                                            // aggregateSuccessAlerts={true}
+                                            // onUploadSuccess={(filesArray) => {
+                                            //     // اینجا filesArray یک آرایه از فایل‌های جدید است
+                                            //     openAlertModal({
+                                            //         title: 'فایل‌ها آپلود شدند',
+                                            //         message: `${filesArray.length} فایل با موفقیت آپلود شد`,
+                                            //         // message: `فایل ${filesArray.name} با موفقیت آپلود شد`,
+                                            //         confirmText: 'باشه',
+                                            //         variant: 'success'
+                                            //     });
+                                            // }}
+                                        />
+
+
+                                        <Textarea
+                                            name="description"
+                                            label="توضیحات"
+                                            placeholder="متن خود را وارد کنید..."
+                                            rows={5}
+                                        />
+
+                                        {/* // با required */}
+                                        <Textarea
+                                            name="bio"
+                                            label="بیوگرافی"
+                                            // required={true}
+                                            rows={6}
+                                            icon="#icon-user"
+                                        />
+
+                                        {/* // با محدودیت کاراکتر و شمارنده */}
+                                        <Textarea
+                                            name="comment"
+                                            label="نظر"
+                                            maxLength={200}
+                                            showCount={true}
+                                            rows={3}
+                                        />
+
+                                        {/* // استایل filled */}
+                                        <Textarea
+                                            name="address"
+                                            label="آدرس"
+                                            variant="filled"
+                                            rows={4}
+                                        />
+                                        <Textarea
+                                            name="description"
+                                            label="توضیحات"
+                                            placeholder="متن خود را وارد کنید..."
+                                            rows={5}
+                                            // required={true}
+                                            maxLength={500}
+                                            showCount={true}
+                                            className="mb-4"
+                                        />
+
+                                        <Textarea
+                                            name="bio"
+                                            label="بیوگرافی"
+                                            icon="#icon-user"
+                                            rows={6}
+                                            clearable={true}
+                                        />
+                                        <Input3
+                                            name="title"
+                                            label="عنوان"
+                                            placeholder="عنوان را وارد کنید"
+                                            // required
+                                            clearable
+                                            maxLength={100}
+                                            showCount
+                                        />
+
+                                        <Switch
+                                            name="status"
+                                            label="فعال باشد؟"
+                                            colorWrapper='bg-blue-500'
+                                        />
+                                    </div>
+
+
+                                    <button type="submit">
+                                        ثبت
+                                    </button>
+                                </Form>
+                            )}
+                        </Formik>
 
                         {/* <Switch
                             name="isActive"
@@ -416,7 +870,7 @@ const Content = () => {
                     </div>
                 </ModalsContainer2>
             </div>
-        </section >
+        </section>
     );
 }
 

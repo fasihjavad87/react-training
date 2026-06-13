@@ -1,8 +1,21 @@
 import React, { useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { forwardRef } from 'react';
 import { createPortal } from 'react-dom';
+import { useNavigate } from 'react-router-dom';
 
-const ModalsContainer2 = forwardRef(({ children, id, fullScreen, title, className, isFooter = true, closeFunction }, ref) => {
+const ModalsContainer2 = forwardRef(({
+    children,
+    id,
+    fullScreen,
+    title,
+    width = 'max-w-4xl',
+    className,
+    isFooter = true,
+    closeFunction,
+    navigateTo = null,
+    closeOnOutsideClick = true
+}, ref) => {
+
     const modalRef = useRef(null);
     const contentRef = useRef(null);
     const [isOpen, setIsOpen] = useState(false);
@@ -10,6 +23,7 @@ const ModalsContainer2 = forwardRef(({ children, id, fullScreen, title, classNam
     const [shouldRender, setShouldRender] = useState(false);
     const [visible, setVisible] = useState(false);
     const previousFocusRef = useRef(null);
+    const navigate = useNavigate()
 
 
     useImperativeHandle(ref, () => ({
@@ -57,57 +71,64 @@ const ModalsContainer2 = forwardRef(({ children, id, fullScreen, title, classNam
 
                 contentRef.current?.classList.remove('slide-out');
 
+                if (navigateTo) {
+                    navigate(navigateTo)
+                }
                 setIsAnimating(false);
                 setIsOpen(false);     // 👈 مهم
                 setShouldRender(false);
 
+
                 closeFunction?.();
             }, 300);
         } else {
+            if (navigateTo) {
+                navigate(navigateTo)
+            }
             closeFunction?.();
         }
     };
 
     // اضافه کردن استایل داینامیک برای انیمیشن‌ها
-    useEffect(() => {
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes slideInFromMiddle {
-                0% {
-                    transform: translateY(30px);
-                    opacity: 0;
-                }
-                100% {
-                    transform: translateY(0);
-                    opacity: 1;
-                }
-            }
+    // useEffect(() => {
+    //     const style = document.createElement('style');
+    //     style.textContent = `
+    //         @keyframes slideInFromMiddle {
+    //             0% {
+    //                 transform: translateY(30px);
+    //                 opacity: 0;
+    //             }
+    //             100% {
+    //                 transform: translateY(0);
+    //                 opacity: 1;
+    //             }
+    //         }
             
-            @keyframes slideOutToMiddle {
-                0% {
-                    transform: translateY(0);
-                    opacity: 1;
-                }
-                100% {
-                    transform: translateY(30px);
-                    opacity: 0;
-                }
-            }
+    //         @keyframes slideOutToMiddle {
+    //             0% {
+    //                 transform: translateY(0);
+    //                 opacity: 1;
+    //             }
+    //             100% {
+    //                 transform: translateY(30px);
+    //                 opacity: 0;
+    //             }
+    //         }
             
-            .slide-in {
-                animation: slideInFromMiddle 0.3s cubic-bezier(0.34, 1.2, 0.64, 1) forwards !important;
-            }
+    //         .slide-in {
+    //             animation: slideInFromMiddle 0.3s cubic-bezier(0.34, 1.2, 0.64, 1) forwards !important;
+    //         }
             
-            .slide-out {
-                animation: slideOutToMiddle 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
-            }
-        `;
-        document.head.appendChild(style);
+    //         .slide-out {
+    //             animation: slideOutToMiddle 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+    //         }
+    //     `;
+    //     document.head.appendChild(style);
 
-        return () => {
-            document.head.removeChild(style);
-        };
-    }, []);
+    //     return () => {
+    //         document.head.removeChild(style);
+    //     };
+    // }, []);
 
     // if (!shouldRender && !className?.includes('show')) return null;
     if (!shouldRender) return null;
@@ -126,7 +147,7 @@ const ModalsContainer2 = forwardRef(({ children, id, fullScreen, title, classNam
             tabIndex="-1"
             aria-hidden={isAnimating ? "true" : "false"}
             onClick={(e) => {
-                if (e.target === modalRef.current && !isAnimating) handleClose();
+                if (closeOnOutsideClick && e.target === modalRef.current && !isAnimating) handleClose();
             }}
         >
             <div
@@ -134,7 +155,7 @@ const ModalsContainer2 = forwardRef(({ children, id, fullScreen, title, classNam
                 className={`bg-white shadow-2xl transition-all duration-300 transform flex flex-col
             ${fullScreen
                         ? 'w-full h-full rounded-none'
-                        : 'relative w-full max-w-4xl mx-4 rounded-lg'
+                        : `relative w-full ${width}  mx-4 rounded-lg`
                     }`}
                 style={{
                     maxHeight: fullScreen ? '100%' : '80vh',

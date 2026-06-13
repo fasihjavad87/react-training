@@ -17,6 +17,7 @@ const PaginatedDataTable2 = ({
     currentPage,
     setCurrentPage,
     itemsPerPage = 10,
+    showCountPage = true,
 
     // پراپ های سرچ
     searchParams,
@@ -262,6 +263,7 @@ const PaginatedDataTable2 = ({
                     totalPages={totalPages}
                     onPageChange={handlePageChange}
                     paginationInfo={paginationInfo}
+                    showCountPage={showCountPage}
                 />
             )}
         </div>

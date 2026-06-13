@@ -1,108 +1,138 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { ErrorMessage, useFormikContext } from 'formik';
 
 const Switch = ({
     name,
     label = null,
-    value = false,
-    onChange,
-    onBlur,
     required = false,
     disabled = false,
-    size = 'md', // sm, md, lg
-    color = 'indigo',
-    error = null,
-    touched = false,
+    size = 'md',
     className = '',
     colorToggle = 'bg-white',
     colorWrapper = 'bg-indigo-600 dark:bg-indigo-500',
 }) => {
-    const [checked, setChecked] = useState(value);
 
-    // سایزهای مختلف
+    const { values, setFieldValue } = useFormikContext();
+
+    const checked = values[name] || false;
+
     const sizes = {
-        sm: { wrapper: 'w-8 h-4', toggle: 'w-3 h-3', translate: 'translate-x-4' },
-        md: { wrapper: 'w-12 h-6', toggle: 'w-5 h-5', translate: 'translate-x-6' },
-        lg: { wrapper: 'w-16 h-8', toggle: 'w-7 h-7', translate: 'translate-x-8' }
+        sm: {
+            wrapper: 'w-8 h-4',
+            toggle: 'w-3 h-3',
+            translate: 'translate-x-4',
+        },
+
+        md: {
+            wrapper: 'w-12 h-6',
+            toggle: 'w-5 h-5',
+            translate: 'translate-x-6',
+        },
+
+        lg: {
+            wrapper: 'w-16 h-8',
+            toggle: 'w-7 h-7',
+            translate: 'translate-x-8',
+        },
     };
 
-    // const colors = {
-    //     indigo: 'bg-indigo-600 dark:bg-indigo-500',
-    //     blue: 'bg-blue-600 dark:bg-blue-500',
-    //     green: 'bg-green-600 dark:bg-green-500',
-    //     red: 'bg-red-600 dark:bg-red-500',
-    //     yellow: 'bg-yellow-500 dark:bg-yellow-400'
-    // };
-
-    useEffect(() => {
-        setChecked(value);
-    }, [value]);
+    const currentSize = sizes[size] || sizes.md;
 
     const handleToggle = () => {
+
         if (disabled) return;
-        
-        const newValue = !checked;
-        setChecked(newValue);
-        
-        // در React همیشه بلافاصله onChange رو صدا می‌زنیم
-        if (onChange) {
-            onChange(newValue, name);
-        }
-    };
 
-    const handleBlur = () => {
-        if (onBlur) {
-            onBlur(name);
-        }
+        setFieldValue(name, !checked);
     };
-
-    const showError = error && touched;
-    const currentSize = sizes[size] || sizes.md;
-    // const currentColor = colors[color] || colors.indigo;
-    const currentColor = colorWrapper;
 
     return (
-        <div className={`flex flex-col gap-y-3 ${className}`}>
+        <div className={`flex flex-col gap-y-2 ${className}`}>
+
+            {/* LABEL */}
             {label && (
                 <div className="flex items-center justify-between">
-                    <label htmlFor={name} className="text-sm font-medium text-gray-700 dark:text-gray-300">
+
+                    <label
+                        htmlFor={name}
+                        className="text-sm font-medium text-gray-700"
+                    >
                         {label}
-                        {required && <span className="text-red-500 mr-1">*</span>}
+
+                        {required && (
+                            <span className="text-red-500 mr-1">*</span>
+                        )}
+
                     </label>
-                    {showError && (
-                        <span className="text-red-500 text-xs">{error}</span>
-                    )}
+
+                    <ErrorMessage name={name}>
+                        {(msg) => (
+                            <span className="text-red-500 text-xs">
+                                {msg}
+                            </span>
+                        )}
+                    </ErrorMessage>
+
                 </div>
             )}
 
-            <label className={`relative inline-flex ${currentSize.wrapper} cursor-pointer ${disabled ? 'cursor-not-allowed' : ''}`}>
+            {/* SWITCH */}
+            <label
+                className={`
+                    relative inline-flex
+                    ${currentSize.wrapper}
+                    ${disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'}
+                `}
+            >
+
                 <input
                     type="checkbox"
                     id={name}
-                    name={name}
                     checked={checked}
                     onChange={handleToggle}
-                    onBlur={handleBlur}
-                    required={required}
                     disabled={disabled}
-                    className="peer sr-only"
+                    className="sr-only peer"
                 />
-                
+
+                {/* BACKGROUND */}
                 <span
-                    className={`absolute inset-0 rounded-full transition-colors duration-200 ease-in-out ${
-                        checked ? currentColor : 'bg-gray-300 dark:bg-gray-600'
-                    } ${disabled ? 'opacity-50' : ''}`}
+                    className={`
+                        absolute inset-0 rounded-full
+                        transition-all duration-200
+                        ${checked
+                            ? colorWrapper
+                            : 'bg-gray-300 dark:bg-gray-600'
+                        }
+                    `}
                 />
-                
+
+                {/* TOGGLE */}
                 <span
-                    className={`absolute left-0.5 top-0.5 ${currentSize.toggle}  rounded-full shadow-md transition-transform duration-200 ease-in-out ${colorToggle} ${
-                        checked ? currentSize.translate : 'translate-x-0'
-                    } ${disabled ? 'opacity-50' : ''}`}
+                    className={`
+                        absolute left-0.5 top-0.5
+                        rounded-full shadow-md
+                        transition-all duration-200
+                        ${currentSize.toggle}
+                        ${checked
+                            ? currentSize.translate
+                            : 'translate-x-0'
+                        }
+                        ${colorToggle}
+                    `}
                 />
+
             </label>
 
-            {!label && showError && (
-                <span className="text-red-500 text-xs ml-2">{error}</span>
+            {/* ERROR بدون LABEL */}
+            {!label && (
+                <ErrorMessage name={name}>
+                    {(msg) => (
+                        <span className="text-red-500 text-xs">
+                            {msg}
+                        </span>
+                    )}
+                </ErrorMessage>
             )}
+
         </div>
     );
 };

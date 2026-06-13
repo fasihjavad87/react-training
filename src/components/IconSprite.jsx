@@ -226,6 +226,9 @@ const IconSprite = () => (
             <path d="M9 5L11 7.33333M9 19L15 12L13.5 10.25" stroke="currentColor" strokeWidth="1.5"
                 strokeLinecap="round" strokeLinejoin="round" />
         </symbol>
+        <symbol id="icon-alt-arrow-down" viewBox="0 0 24 24">
+           <path d="M19 9L12 15L10.25 13.5M5 9L7.33333 11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+        </symbol>
         <symbol id="icon-restart" viewBox="0 0 24 24">
             <g clipPath="url(#clip0_1276_7761)">
                 <path

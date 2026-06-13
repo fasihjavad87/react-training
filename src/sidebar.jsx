@@ -20,7 +20,7 @@ const Sidebar = () => {
     };
 
     return (
-        <div className={`bg-white border border-gray-300 p-3 fixed min-h-0 overflow-y-auto custom-scrollbar m-1.5 transition-[right] rounded-md top-0 bottom-0 w-app-sidebar-w transform z-50 flex flex-col ${sidebarOpen ? 'right-0 md:w-app-sidebar-w' : '-right-[calc(var(--spacing-app-sidebar-w)+6px)] md:w-app-sidebar-w-mobile'} md:right-0`}>
+        <div className={`bg-white border border-gray-300 p-3 fixed min-h-0 overflow-y-auto custom-scrollbar m-1.5 transition-all rounded-md top-0 bottom-0 w-app-sidebar-w transform z-50 flex flex-col ${sidebarOpen ? 'right-0 md:w-app-sidebar-w' : '-right-[calc(var(--spacing-app-sidebar-w)+6px)] md:w-app-sidebar-w-mobile'} md:right-0`}>
 
             {/* دکمه بستن - ارتفاع ثابت */}
             <div className="flex-shrink-0">

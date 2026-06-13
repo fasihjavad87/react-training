@@ -8,6 +8,8 @@ import ToastContainer from './components/Toast/ToastContainer';
 import ConfirmModal from './components/ConfirmModal';
 import { ModalProvider } from './components/ModalSystem';
 import ModalContainerConfirm from './components/Modal/ModalContainerConfirm';
+import { BrowserRouter } from 'react-router-dom';
+import { ThemeProvider } from './context/ThemeContext';
 
 
 const App = () => {
@@ -16,30 +18,34 @@ const App = () => {
 
 
   return (
-    // <ModalProvider>
-      <div>
-        <Icon />
-        <sidebarContext.Provider value={{
-          sidebarOpen,
-          setSidebarOpen,
-          // sidebarMini,
-          // setSidebarMini
-        }}>
-          <Header />
-          <Content />
-          <Sidebar />
-          {sidebarOpen && (
-            <div
-              className="fixed inset-0 z-40  bg-black/40 md:hidden"
-              onClick={() => setSidebarOpen(false)}
-            ></div>
-          )}
-        </sidebarContext.Provider>
-        <ToastContainer />
-        {/* <ConfirmModal /> */}
-          <ModalContainerConfirm/>
+    <BrowserRouter>
+      {/* // <ModalProvider> */}
+      <ThemeProvider>
+        <div>
+          <Icon />
+          <sidebarContext.Provider value={{
+            sidebarOpen,
+            setSidebarOpen,
+            // sidebarMini,
+            // setSidebarMini
+          }}>
+            <Header />
+            <Content />
+            <Sidebar />
+            {sidebarOpen && (
+              <div
+                className="fixed inset-0 z-40  bg-black/40 md:hidden"
+                onClick={() => setSidebarOpen(false)}
+              ></div>
+            )}
+          </sidebarContext.Provider>
+          <ToastContainer />
+          {/* <ConfirmModal /> */}
+          <ModalContainerConfirm />
           {/* </ModalProvider> */}
-      </div>
+        </div>
+      </ThemeProvider>
+    </BrowserRouter>
   );
 }
 

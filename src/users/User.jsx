@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import UserActions from './UserActions';
 import PaginatedDataTable2 from '../components/UserTable2';
 import PaginatedDataTable3 from '../components/TableComponent/PaginatedDataTable3';
+import { openAlertModal, openConfirmModal } from '../components/Modal/modal';
 
 const UserTable2 = ({ dynamic = false, onAddUser }) => {
     // دیتای استاتیک (برای زمانیکه dynamic=false)
@@ -35,17 +36,36 @@ const UserTable2 = ({ dynamic = false, onAddUser }) => {
     // }, [selectedUsers]);
 
     // تابع وضعیت
+    // const getStatusBadge = (status) => {
+    //     switch (status) {
+    //         case 'active':
+    //             return <span className="px-2 py-1 text-xs rounded-full bg-green-100 text-green-700 border border-green-300">فعال</span>;
+    //         case 'inactive':
+    //             return <span className="px-2 py-1 text-xs rounded-full bg-yellow-100 text-yellow-700 border border-yellow-300">غیرفعال</span>;
+    //         case 'blocked':
+    //             return <span className="px-2 py-1 text-xs rounded-full bg-red-100 text-red-700 border border-red-300">مسدود</span>;
+    //         default:
+    //             return <span className="px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-700">نامشخص</span>;
+    //     }
+    // };
+
     const getStatusBadge = (status) => {
-        switch (status) {
-            case 'active':
-                return <span className="px-2 py-1 text-xs rounded-full bg-green-100 text-green-700 border border-green-300">فعال</span>;
-            case 'inactive':
-                return <span className="px-2 py-1 text-xs rounded-full bg-yellow-100 text-yellow-700 border border-yellow-300">غیرفعال</span>;
-            case 'blocked':
-                return <span className="px-2 py-1 text-xs rounded-full bg-red-100 text-red-700 border border-red-300">مسدود</span>;
-            default:
-                return <span className="px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-700">نامشخص</span>;
-        }
+        const statusText = getStatusText(status);
+
+        const statusConfig = {
+            active: 'bg-green-100 text-green-700 border-green-300',
+            inactive: 'bg-yellow-100 text-yellow-700 border-yellow-300',
+            blocked: 'bg-red-100 text-red-700 border-red-300',
+            default: 'bg-gray-100 text-gray-700'
+        };
+
+        const colorClass = statusConfig[status] || statusConfig.default;
+
+        return (
+            <span className={`px-2 py-1 text-xs rounded-full border ${colorClass}`}>
+                {statusText}
+            </span>
+        );
     };
 
     const getStatusText = (status) => {
@@ -141,8 +161,33 @@ const UserTable2 = ({ dynamic = false, onAddUser }) => {
         },
     ];
 
-    const dlUser = (user) => {
-        console.log("Delete:", user)
+    const dlUser = async (user) => {
+        const result = await openConfirmModal({
+            // title: 'حذف کاربر',
+            title: `حذف کاربر ${user.name}`,
+            message: 'آیا از حذف این کاربر مطمئن هستید؟',
+            confirmText: 'حذف',
+            cancelText: 'لغو',
+            // variant: 'warning',
+            icon: 'eye',
+            styles: {
+                iconBg: 'bg-purple-100 hover:bg-purple-200 transition',
+                iconColor: 'text-purple-600',
+                button: 'bg-purple-500 hover:bg-purple-700',
+            }
+        });
+        if (result) {
+            openAlertModal({
+                title: 'موفقیت',
+                message: `کاربر ${user.name} با موفقیت ایجاد شد`,
+                confirmText: 'باشه',
+                variant: 'success',
+                icon: 'check-circle'
+            });
+            // console.log('ok');
+        }
+
+        // console.log("Delete:", user)
     }
 
     const searchParams = {
@@ -223,10 +268,11 @@ const UserTable2 = ({ dynamic = false, onAddUser }) => {
             dynamic={dynamic}  // اینجا مشخص می‌کنی کدوم حالت فعال باشه
             sortable={true}    // فعال کردن سورت
             defaultSort={{ key: 'name', direction: 'asc' }} // سورت پیش‌فرض
-            itemsPerPage={8}   // تعداد آیتم در هر صفحه برای حالت استاتیک
+            itemsPerPage={4}   // تعداد آیتم در هر صفحه برای حالت استاتیک
             selectable={true}
             selectedRows={selectedUsers}
             onSelectionChange={setSelectedUsers}
+        // showCountPage={false}
         >
             <button className="px-4 py-2 bg-custom-blue text-white rounded-md hover:bg-blue-700 transition">
                 افزودن کاربر جدید

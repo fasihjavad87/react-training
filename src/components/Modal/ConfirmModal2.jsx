@@ -43,7 +43,7 @@ const ConfirmModal2 = ({ modal, onClose }) => {
     useEffect(() => {
 
         setMounted(true);
-// console.log(modal);
+        // console.log(modal);
 
         document.body.classList.add('overflow-hidden');
 
@@ -54,83 +54,83 @@ const ConfirmModal2 = ({ modal, onClose }) => {
     }, []);
 
     // animations styles
-    useEffect(() => {
+    // useEffect(() => {
 
-        const style = document.createElement('style');
+    //     const style = document.createElement('style');
 
-        style.textContent = `
-            @keyframes slideInFromMiddle {
-                0% {
-                    transform: translateY(30px) scale(0.96);
-                    opacity: 0;
-                }
+    //     style.textContent = `
+    //         @keyframes slideInFromMiddle {
+    //             0% {
+    //                 transform: translateY(30px) scale(0.96);
+    //                 opacity: 0;
+    //             }
 
-                100% {
-                    transform: translateY(0) scale(1);
-                    opacity: 1;
-                }
-            }
+    //             100% {
+    //                 transform: translateY(0) scale(1);
+    //                 opacity: 1;
+    //             }
+    //         }
 
-            @keyframes slideOutToMiddle {
-                0% {
-                    transform: translateY(0) scale(1);
-                    opacity: 1;
-                }
+    //         @keyframes slideOutToMiddle {
+    //             0% {
+    //                 transform: translateY(0) scale(1);
+    //                 opacity: 1;
+    //             }
 
-                100% {
-                    transform: translateY(30px) scale(0.96);
-                    opacity: 0;
-                }
-            }
+    //             100% {
+    //                 transform: translateY(30px) scale(0.96);
+    //                 opacity: 0;
+    //             }
+    //         }
 
-            @keyframes fadeBackdropIn {
-                from {
-                    opacity: 0;
-                }
+    //         @keyframes fadeBackdropIn {
+    //             from {
+    //                 opacity: 0;
+    //             }
 
-                to {
-                    opacity: 1;
-                }
-            }
+    //             to {
+    //                 opacity: 1;
+    //             }
+    //         }
 
-            @keyframes fadeBackdropOut {
-                from {
-                    opacity: 1;
-                }
+    //         @keyframes fadeBackdropOut {
+    //             from {
+    //                 opacity: 1;
+    //             }
 
-                to {
-                    opacity: 0;
-                }
-            }
+    //             to {
+    //                 opacity: 0;
+    //             }
+    //         }
 
-            .modal-slide-in {
-                animation:
-                    slideInFromMiddle 0.3s cubic-bezier(0.34, 1.2, 0.64, 1)
-                    forwards;
-            }
+    //         .modal-slide-in {
+    //             animation:
+    //                 slideInFromMiddle 0.3s cubic-bezier(0.34, 1.2, 0.64, 1)
+    //                 forwards;
+    //         }
 
-            .modal-slide-out {
-                animation:
-                    slideOutToMiddle 0.25s cubic-bezier(0.4, 0, 0.2, 1)
-                    forwards;
-            }
+    //         .modal-slide-out {
+    //             animation:
+    //                 slideOutToMiddle 0.25s cubic-bezier(0.4, 0, 0.2, 1)
+    //                 forwards;
+    //         }
 
-            .backdrop-in {
-                animation: fadeBackdropIn 0.2s ease forwards;
-            }
+    //         .backdrop-in {
+    //             animation: fadeBackdropIn 0.2s ease forwards;
+    //         }
 
-            .backdrop-out {
-                animation: fadeBackdropOut 0.2s ease forwards;
-            }
-        `;
+    //         .backdrop-out {
+    //             animation: fadeBackdropOut 0.2s ease forwards;
+    //         }
+    //     `;
 
-        document.head.appendChild(style);
+    //     document.head.appendChild(style);
 
-        return () => {
-            document.head.removeChild(style);
-        };
+    //     return () => {
+    //         document.head.removeChild(style);
+    //     };
 
-    }, []);
+    // }, []);
 
     const handleClose = (result) => {
 
@@ -152,7 +152,7 @@ const ConfirmModal2 = ({ modal, onClose }) => {
             <div
                 onClick={() => handleClose(false)}
                 className={`
-                    absolute inset-0 bg-black/50 backdrop-blur-[2px]
+                    absolute inset-0 bg-black/30 backdrop-blur-[2px]
                     ${leaving ? 'backdrop-out' : 'backdrop-in'}
                 `}
             />
@@ -164,7 +164,7 @@ const ConfirmModal2 = ({ modal, onClose }) => {
                     relative w-full max-w-md rounded-2xl
                     bg-white shadow-2xl overflow-hidden
                     will-change-transform
-                    ${leaving ? 'modal-slide-out' : 'modal-slide-in'}
+                    ${leaving ? 'slide-out' : 'slide-in'}
                 `}
             >
 
@@ -188,9 +188,9 @@ const ConfirmModal2 = ({ modal, onClose }) => {
                                 d="M12 8v4m0 4h.01M12 3C7.03 3 3 7.03 3 12s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9z"
                             />
                         </svg> */}
-                         <svg className={`w-[22px] h-[22px] ${currentVariant.iconColor}  fill-transparent`}>
-                                    <use xlinkHref={`#icon-${modal.icon}`}></use>
-                                </svg>
+                        <svg className={`w-[22px] h-[22px] ${currentVariant.iconColor}  fill-transparent`}>
+                            <use xlinkHref={`#icon-${modal.icon}`}></use>
+                        </svg>
                         {/* {
                             modal.icon ? (
                                 <svg className={`w-[22px] h-[22px] ${currentVariant.iconColor}  fill-transparent`}>
